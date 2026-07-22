@@ -1,0 +1,115 @@
+spring:
+  application:
+    name: clinova
+
+  # App runtime connects as the LEAST-PRIVILEGE role (subject to RLS). ADR-0005.
+  datasource:
+    url: ${APP_DB_URL:jdbc:postgresql://localhost:5432/clinova}
+    username: ${APP_DB_USER:clinova_app}
+    password: ${APP_DB_PASSWORD:clinova_app}
+    hikari:
+      pool-name: clinova-app-pool
+
+  # Migrations run as the OWNER/superuser (DDL + role grants + RLS policies).
+  flyway:
+    url: ${OWNER_DB_URL:jdbc:postgresql://localhost:5432/clinova}
+    user: ${OWNER_DB_USER:postgres}
+    password: ${OWNER_DB_PASSWORD:postgres}
+    default-schema: public
+
+  jpa:
+    open-in-view: false
+    hibernate:
+      ddl-auto: none
+    database-platform: org.hibernate.dialect.PostgreSQLDialect
+    properties:
+      # Acquire the JDBC connection lazily (at first statement), so the tenant is resolved AFTER
+      # the async audit listener sets TenantContext. See AuditEventListener / ADR-0005.
+      hibernate.connection.handling_mode: DELAYED_ACQUISITION_AND_RELEASE_AFTER_TRANSACTION
+
+  # Spring Modulith event publication registry (transactional outbox, ADR-0006).
+  # Table is created by Flyway (owner) rather than auto-init (app role is least-privilege).
+  modulith:
+    events:
+      jdbc:
+        schema-initialization:
+          enabled: false
+
+clinova:
+  seed-demo-data: ${CLINOVA_SEED_DEMO_DATA:true}
+  billing:
+    # Default consultation fee in paise (₹500). No fee schedule/tariff per specialty yet (deferred).
+    consultation-fee-paise: ${CLINOVA_CONSULTATION_FEE_PAISE:50000}
+    # PLACEHOLDER SAC for consultation — GST-EXEMPT by default. HSN/SAC values, rates, and exemption
+    # categorisation MUST be reviewed & signed off by a qualified CA before real invoicing (ADR-0017).
+    consultation-sac-code: ${CLINOVA_CONSULTATION_SAC:999311}
+    bed-day:
+      # IPD bed-day rate DEFAULTS per ward type (ADR-0024), used when no bed_day_tariff row exists.
+      # Bed charges are TAXABLE — but the rate, HSN/SAC, and GST-category (incl. room-category exemption
+      # thresholds) are PLACEHOLDERS pending CA sign-off, NOT asserted-correct (folded into the GST/CA blocker).
+      general-rate-paise: ${CLINOVA_BED_GENERAL_PAISE:200000}
+      icu-rate-paise: ${CLINOVA_BED_ICU_PAISE:800000}
+      private-rate-paise: ${CLINOVA_BED_PRIVATE_PAISE:500000}
+      gst-rate-percent: ${CLINOVA_BED_GST_PERCENT:12}
+      hsn-sac: ${CLINOVA_BED_HSN_SAC:996311}
+      # Transfer-boundary bed-day rule (ADR-0024 §3, TransferDayPolicy). CHARGE_BOTH (default, live) charges
+      # a full day to BOTH wards on a same-24h-window transfer. A PLACEHOLDER pending the CA/business policy
+      # decision (blocker A1); APPORTION / ASSIGN_TO_LAST_WARD are named but not yet implemented.
+      transfer-day-policy: ${CLINOVA_BED_TRANSFER_DAY_POLICY:CHARGE_BOTH}
+  consent:
+    # Consent module (ADR-0019). Version tag recording which notice text was in effect at capture — this
+    # records WHICH notice, not its content (notice-content management is deferred). Legal review required.
+    notice-version: ${CLINOVA_CONSENT_NOTICE_VERSION:v1-2026-07}
+  crypto:
+    # PII/PHI field encryption (ADR-0020/0022). Provider: `local` (default, dev/CI — non-production) or
+    # `vault` (production KMS envelope encryption, ADR-0022). A cloud KMS binding (aws-kms/gcp-kms) is a
+    # future value on the same seam. Dev/CI never needs the KMS, so the suite is never blocked on it.
+    provider: ${CLINOVA_CRYPTO_PROVIDER:local}
+    # LocalDevKeyProvider (provider=local): master key derives the AES + blind-index subkeys. If unset,
+    # a built-in NON-PRODUCTION dev key is used (logs a loud warning). Must be STABLE across restarts.
+    master-key: ${CLINOVA_FIELD_MASTER_KEY:}
+    kms:
+      vault:
+        # VaultKeyProvider (provider=vault): the KEK lives in Vault's transit engine and never leaves it.
+        # Address/token from env ONLY — never commit the token. Wrapped DEKs persist in field_encryption_key.
+        address: ${CLINOVA_VAULT_ADDR:http://localhost:8200}
+        token: ${CLINOVA_VAULT_TOKEN:}
+        mount: ${CLINOVA_VAULT_MOUNT:transit}
+        key: ${CLINOVA_VAULT_KEY:clinova-fields}
+  comm:
+    # Communication module (ADR-0018). Default provider is a logging stub (zero external calls); a real
+    # MSG91/Gupshup provider is wired later behind a config/profile gate with env-only credentials.
+    # NOTE: real sending is blocked by TRAI DLT + WhatsApp template registration regardless of code.
+    default-channel: ${CLINOVA_COMM_DEFAULT_CHANNEL:SMS}
+    zone: ${CLINOVA_COMM_ZONE:Asia/Kolkata}
+    send-window:
+      # Quiet-hours guard (TRAI promotional window). Manual sends outside this are rejected; reminders hold.
+      start-hour: ${CLINOVA_COMM_WINDOW_START:9}
+      end-hour: ${CLINOVA_COMM_WINDOW_END:21}
+    reminder:
+      # Send reminders for appointments starting within this many minutes (24h default).
+      lead-minutes: ${CLINOVA_COMM_REMINDER_LEAD_MINUTES:1440}
+      # The @Scheduled poller is OFF by default (never fires in tests). Enable per environment.
+      scheduled: ${CLINOVA_COMM_REMINDER_SCHEDULED:false}
+      poll-delay-ms: ${CLINOVA_COMM_REMINDER_POLL_DELAY_MS:300000}
+  security:
+    jwt:
+      # Self-issued token settings (ADR-0012). To federate to an external IdP later, instead set
+      # spring.security.oauth2.resourceserver.jwt.issuer-uri and Boot's decoder supersedes ours.
+      issuer: ${CLINOVA_JWT_ISSUER:clinova}
+      ttl-seconds: ${CLINOVA_JWT_TTL_SECONDS:3600}
+    tenant-resolution:
+      # Subdomain-based tenant resolution (ADR-0013). Requests arrive on <slug>.<base-domain>.
+      base-domain: ${CLINOVA_BASE_DOMAIN:clinova.in}
+      # Dev/browser fallback header — HONORED ONLY under the local/test profile; a startup guard
+      # (DevTenantFallbackGuard) refuses to boot if this is true outside local/test.
+      dev-header-fallback: ${CLINOVA_DEV_TENANT_HEADER:false}
+      # Dedicated least-privilege identity role: may read ONLY the (slug -> tenant_id) directory.
+      datasource:
+        url: ${IDENTITY_DB_URL:${APP_DB_URL:jdbc:postgresql://localhost:5432/clinova}}
+        username: ${IDENTITY_DB_USER:clinova_identity}
+        password: ${IDENTITY_DB_PASSWORD:clinova_identity}
+
+logging:
+  level:
+    org.springframework.modulith: info

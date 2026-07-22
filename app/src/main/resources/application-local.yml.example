@@ -1,0 +1,31 @@
+# TEMPLATE for the local-development Spring profile (ADR-0027).
+# Copy to `application-local.yml` (which is gitignored) to run the backend alongside the React SPA:
+#
+#   cp app/src/main/resources/application-local.yml.example app/src/main/resources/application-local.yml
+#   ./gradlew :app:bootRun --args='--spring.profiles.active=local'
+#
+# Contains no secrets — only local dev conveniences. It is kept out of version control as a "local"
+# profile file by convention; this template documents exactly what it should contain.
+#
+# Wildcard subdomains aren't available on localhost, so the SPA (behind the Vite dev proxy) can't set a
+# real <slug>.clinova.in Host. Under this profile we honor the guarded X-Clinova-Dev-Tenant-Slug header
+# (ADR-0013 Step 7) — the exact sanctioned local fallback, NOT a new mechanism. DevTenantFallbackGuard
+# still refuses to boot if this flag is ever set outside the local/test profiles.
+clinova:
+  security:
+    tenant-resolution:
+      dev-header-fallback: true
+
+# Surface bean-validation field errors (400) and messages to the SPA so it can show them on the field
+# (ADR-0027 Step 5). DEV ONLY — leaking messages/binding details is off by default in production.
+server:
+  error:
+    include-message: always
+    include-binding-errors: always
+
+# Swagger UI at http://localhost:8080/swagger-ui.html; spec (client-generation source) at /v3/api-docs.
+springdoc:
+  api-docs:
+    path: /v3/api-docs
+  swagger-ui:
+    path: /swagger-ui.html
