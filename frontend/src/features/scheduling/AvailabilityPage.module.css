@@ -1,0 +1,100 @@
+.dateNav {
+  display: flex;
+  align-items: center;
+  gap: 0.375rem;
+}
+.dateInput {
+  width: auto;
+  padding: 0.375rem 0.5rem;
+  font-family: var(--font-mono);
+  font-size: var(--text-sm);
+}
+
+.toolbar {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 1rem;
+  flex-wrap: wrap;
+  margin-bottom: 1rem;
+}
+
+.providerWrap {
+  display: flex;
+  flex-direction: column;
+  gap: 0.3125rem;
+}
+.providerLabel {
+  font-size: var(--text-xs);
+  font-weight: 600;
+  letter-spacing: var(--tracking-eyebrow);
+  text-transform: uppercase;
+  color: var(--ink-faint);
+}
+.providerSelect {
+  min-width: 15rem;
+}
+
+.dayHead {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 0.125rem;
+}
+.dayLabel {
+  font-size: var(--text-md);
+  font-weight: 600;
+  color: var(--ink);
+}
+.dayCount {
+  font-size: var(--text-sm);
+  color: var(--ink-faint);
+}
+
+.bookedRow {
+  margin-bottom: 1rem;
+}
+
+.panel {
+  background: var(--surface);
+  border: 1px solid var(--hairline);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-sm);
+  padding: 1.125rem;
+}
+
+.openLabel {
+  font-weight: 600;
+  color: var(--teal);
+}
+.muted {
+  color: var(--ink-faint);
+}
+.bookedLabel {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+.bookedTag {
+  font-size: 0.625rem;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: var(--green);
+}
+.patientLink {
+  font-weight: 600;
+  color: var(--ink);
+}
+.patientLink:hover {
+  color: var(--teal-bright);
+}
+
+@media (max-width: 560px) {
+  .providerSelect {
+    min-width: 0;
+  }
+  .dayHead {
+    align-items: flex-start;
+  }
+}
