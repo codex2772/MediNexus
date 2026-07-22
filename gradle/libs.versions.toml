@@ -1,0 +1,13 @@
+[versions]
+springBoot = "3.5.4"
+springModulith = "1.4.1"
+springDepMgmt = "1.1.7"
+# OpenAPI spec generation for the frontend client (ADR-0009 / ADR-0027). springdoc 2.8.x targets Spring Boot 3.5.
+springdoc = "2.8.9"
+
+[libraries]
+springdocOpenApi = { module = "org.springdoc:springdoc-openapi-starter-webmvc-ui", version.ref = "springdoc" }
+
+[plugins]
+springBoot = { id = "org.springframework.boot", version.ref = "springBoot" }
+springDepMgmt = { id = "io.spring.dependency-management", version.ref = "springDepMgmt" }

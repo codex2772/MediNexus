@@ -1,0 +1,20 @@
+# Build outputs
+.gradle/
+build/
+!gradle/wrapper/gradle-wrapper.jar
+
+# IDE
+.idea/
+*.iml
+
+# Logs
+*.log
+
+# OS
+.DS_Store
+
+# Local Spring profile (dev-only; contains no secrets, but kept out of VCS by convention).
+# Recreate it from app/src/main/resources/application-local.yml.example — see that file.
+application-local.yml
+application-local.yaml
+application-local.properties
