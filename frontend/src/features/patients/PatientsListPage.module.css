@@ -1,0 +1,52 @@
+.toolbar {
+  display: flex;
+  align-items: center;
+  gap: 0.875rem;
+  margin-bottom: 1rem;
+}
+
+.searchWrap {
+  position: relative;
+  flex: 1;
+  max-width: 26rem;
+}
+
+.searchIcon {
+  position: absolute;
+  left: 0.625rem;
+  top: 50%;
+  transform: translateY(-50%);
+  color: var(--ink-faint);
+  font-size: 1rem;
+  pointer-events: none;
+}
+
+.search {
+  padding-left: 2rem;
+}
+
+.syncing {
+  font-size: var(--text-sm);
+  color: var(--ink-faint);
+}
+
+.panel {
+  background: var(--surface);
+  border: 1px solid var(--hairline);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-sm);
+  overflow: hidden;
+}
+
+.stateWrap {
+  padding: 1.25rem;
+}
+
+.retry {
+  margin-top: 0.75rem;
+}
+
+.name {
+  font-weight: 550;
+  color: var(--ink);
+}

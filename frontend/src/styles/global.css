@@ -1,0 +1,108 @@
+/* Base element styling + shared form control look. Component-specific styles live in *.module.css. */
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  -webkit-text-size-adjust: 100%;
+}
+
+body {
+  margin: 0;
+  font-family: var(--font-sans);
+  font-size: var(--text-base);
+  line-height: 1.5;
+  color: var(--ink);
+  background: var(--paper);
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+
+h1,
+h2,
+h3,
+h4,
+p {
+  margin: 0;
+}
+
+a {
+  color: var(--teal-bright);
+  text-decoration: none;
+}
+a:hover {
+  text-decoration: underline;
+}
+
+button {
+  font-family: inherit;
+}
+
+/* Mono for all identifiers and clinical data points — the product signature. */
+.mono {
+  font-family: var(--font-mono);
+  font-feature-settings: 'tnum' 1;
+}
+
+/* Eyebrow labels: small, tracked, uppercase — structural, used sparingly. */
+.eyebrow {
+  font-size: var(--text-xs);
+  font-weight: 600;
+  letter-spacing: var(--tracking-eyebrow);
+  text-transform: uppercase;
+  color: var(--ink-faint);
+}
+
+/* Shared form control (inputs, selects). Field.tsx composes label + error around these. */
+.control {
+  width: 100%;
+  font-family: var(--font-sans);
+  font-size: var(--text-base);
+  color: var(--ink);
+  background: var(--surface-sunken);
+  border: 1px solid var(--hairline-strong);
+  border-radius: var(--radius);
+  padding: 0.5rem 0.625rem;
+  transition: border-color 0.12s ease, box-shadow 0.12s ease, background 0.12s ease;
+}
+.control::placeholder {
+  color: var(--ink-faint);
+}
+.control:hover {
+  border-color: var(--ink-faint);
+}
+.control:focus {
+  outline: none;
+  background: var(--surface);
+  border-color: var(--teal-bright);
+  box-shadow: var(--ring);
+}
+.control[aria-invalid='true'] {
+  border-color: var(--red);
+}
+.control[aria-invalid='true']:focus {
+  box-shadow: 0 0 0 3px rgba(165, 52, 47, 0.22);
+}
+.control:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+/* Visible keyboard focus everywhere (quality floor). */
+:focus-visible {
+  outline: 2px solid var(--teal-bright);
+  outline-offset: 2px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}

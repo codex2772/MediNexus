@@ -1,0 +1,33 @@
+{
+  "name": "clinova-web",
+  "private": true,
+  "version": "0.1.0",
+  "type": "module",
+  "description": "Clinova internal SPA — the React web client of the Spring edge (ADR-0009 / ADR-0027).",
+  "scripts": {
+    "dev": "vite",
+    "build": "tsc --noEmit && vite build",
+    "preview": "vite preview",
+    "typecheck": "tsc --noEmit",
+    "generate:api": "openapi-typescript http://localhost:8080/v3/api-docs -o src/api/schema.d.ts",
+    "generate:api:file": "openapi-typescript ./openapi.json -o src/api/schema.d.ts"
+  },
+  "dependencies": {
+    "@fontsource/ibm-plex-mono": "^5.1.1",
+    "@fontsource/ibm-plex-sans": "^5.1.1",
+    "@tanstack/react-query": "^5.62.7",
+    "openapi-fetch": "^0.13.4",
+    "react": "^18.3.1",
+    "react-dom": "^18.3.1",
+    "react-router-dom": "^6.28.1"
+  },
+  "devDependencies": {
+    "@types/node": "^22.20.1",
+    "@types/react": "^18.3.17",
+    "@types/react-dom": "^18.3.5",
+    "@vitejs/plugin-react": "^4.3.4",
+    "openapi-typescript": "^7.4.4",
+    "typescript": "^5.7.2",
+    "vite": "^6.0.5"
+  }
+}

@@ -1,0 +1,14 @@
+node_modules
+dist
+dist-ssr
+*.local
+.env
+.env.*.local
+.DS_Store
+
+# TS build info
+*.tsbuildinfo
+
+# Regenerable OpenAPI snapshot — `npm run generate:api` pulls it from the running backend's /v3/api-docs.
+# The committed contract the app uses is the generated src/api/schema.d.ts, which IS tracked.
+openapi.json

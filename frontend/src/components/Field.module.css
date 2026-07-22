@@ -1,0 +1,26 @@
+.field {
+  display: flex;
+  flex-direction: column;
+  gap: 0.3125rem;
+}
+
+.label {
+  font-size: var(--text-sm);
+  font-weight: 550;
+  color: var(--ink);
+}
+
+.req {
+  color: var(--red);
+  margin-left: 0.15rem;
+}
+
+.error {
+  font-size: var(--text-sm);
+  color: var(--red);
+}
+
+.hint {
+  font-size: var(--text-sm);
+  color: var(--ink-faint);
+}

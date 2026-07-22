@@ -1,0 +1,59 @@
+/*
+ * Clinova design tokens — the single source of visual truth (ADR-0027).
+ *
+ * Direction: a calm clinical *instrument*, not a marketing dashboard. Warm paper rather than stark
+ * white (easier on eyes across an all-day front-desk shift); a deep petrol-teal as the one brand color
+ * (deliberately not the generic SaaS sky-blue); precise, restrained semantic status colors. Identifiers
+ * and clinical data are set in mono — the product's signature: it reads as verifiable data, not prose.
+ *
+ * Every screen derives its color, type, and spacing from here. Change design language in ONE place.
+ */
+:root {
+  /* --- Surfaces & ink (warm neutrals) --- */
+  --paper: #f4f3ee;          /* app background */
+  --surface: #ffffff;        /* cards, panels, table */
+  --surface-sunken: #faf9f5; /* inputs, sunken rows */
+  --ink: #16211f;            /* primary text — warm near-black */
+  --ink-muted: #566662;      /* secondary text */
+  --ink-faint: #8a938f;      /* captions, placeholders */
+  --hairline: #e5e2da;       /* borders, dividers */
+  --hairline-strong: #d2cec3;
+
+  /* --- Brand: petrol-teal --- */
+  --teal: #0e5a54;
+  --teal-press: #0a423e;
+  --teal-bright: #12857b;    /* links, focus, interactive accent */
+  --teal-wash: #e6efed;      /* selected / info surface */
+  --on-teal: #f3f8f6;
+
+  /* --- Semantic (muted, clinical — never alarming-bright) --- */
+  --green: #1f7a46;  --green-wash: #e6f1ea;   /* active / paid / success */
+  --amber: #8f5a0f;  --amber-wash: #f5ecda;   /* pending / caution */
+  --red: #a5342f;    --red-wash: #f3e2e0;     /* error / critical / inactive */
+
+  /* --- Type --- */
+  --font-sans: 'IBM Plex Sans', ui-sans-serif, system-ui, -apple-system, sans-serif;
+  --font-mono: 'IBM Plex Mono', ui-monospace, 'SF Mono', Menlo, monospace;
+
+  --text-xs: 0.6875rem;   /* 11px — eyebrows, chips */
+  --text-sm: 0.8125rem;   /* 13px — table, captions */
+  --text-base: 0.9375rem; /* 15px — body */
+  --text-md: 1.0625rem;   /* 17px — subheads */
+  --text-lg: 1.375rem;    /* 22px — page titles */
+  --text-xl: 1.9375rem;   /* 31px — display */
+
+  --tracking-eyebrow: 0.12em;
+
+  /* --- Radius, shadow, spacing --- */
+  --radius-sm: 4px;
+  --radius: 7px;
+  --radius-lg: 12px;
+
+  --shadow-sm: 0 1px 2px rgba(20, 33, 31, 0.06), 0 1px 1px rgba(20, 33, 31, 0.03);
+  --shadow: 0 6px 22px -8px rgba(20, 33, 31, 0.16);
+  --ring: 0 0 0 3px rgba(18, 133, 123, 0.26);
+
+  --sidebar-w: 236px;
+  --topbar-h: 56px;
+  --content-max: 1120px;
+}

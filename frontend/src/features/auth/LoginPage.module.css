@@ -1,0 +1,128 @@
+.page {
+  min-height: 100vh;
+  display: grid;
+  grid-template-columns: 1.05fr 1fr;
+}
+
+/* --- Brand panel --- */
+.brandPanel {
+  background: linear-gradient(158deg, var(--teal) 0%, var(--teal-press) 100%);
+  color: var(--on-teal);
+  padding: 2.5rem 3rem;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  position: relative;
+  overflow: hidden;
+}
+/* faint pulse-line texture, echoing the mark */
+.brandPanel::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background-image: linear-gradient(rgba(243, 248, 246, 0.045) 1px, transparent 1px);
+  background-size: 100% 2.25rem;
+  pointer-events: none;
+}
+
+.brandTop {
+  filter: brightness(0) invert(1);
+  opacity: 0.96;
+  position: relative;
+  z-index: 1;
+}
+
+.pitch {
+  position: relative;
+  z-index: 1;
+  max-width: 30ch;
+}
+.pitchTitle {
+  font-size: clamp(1.75rem, 2.6vw, 2.4rem);
+  font-weight: 600;
+  line-height: 1.12;
+  letter-spacing: -0.02em;
+  margin-top: 0.75rem;
+}
+.pitchText {
+  margin-top: 1rem;
+  font-size: var(--text-md);
+  line-height: 1.55;
+  color: rgba(243, 248, 246, 0.82);
+}
+
+.brandFoot {
+  position: relative;
+  z-index: 1;
+  font-size: var(--text-sm);
+  color: rgba(243, 248, 246, 0.7);
+}
+
+/* --- Form panel --- */
+.formPanel {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 2rem;
+  background: var(--paper);
+}
+
+.form {
+  width: 100%;
+  max-width: 22rem;
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+}
+
+.formHead {
+  margin-bottom: 0.25rem;
+}
+.formTitle {
+  font-size: var(--text-xl);
+  font-weight: 600;
+  letter-spacing: -0.02em;
+}
+.formSub {
+  margin-top: 0.375rem;
+  font-size: var(--text-sm);
+  color: var(--ink-muted);
+}
+
+.demo {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+  flex-wrap: wrap;
+  font-size: var(--text-sm);
+  color: var(--ink-faint);
+  border-top: 1px solid var(--hairline);
+  padding-top: 1rem;
+  margin-top: 0.25rem;
+}
+.demoLink {
+  background: none;
+  border: none;
+  color: var(--teal-bright);
+  font-size: var(--text-sm);
+  font-weight: 550;
+  cursor: pointer;
+  padding: 0;
+}
+.demoLink:hover {
+  text-decoration: underline;
+}
+
+@media (max-width: 800px) {
+  .page {
+    grid-template-columns: 1fr;
+  }
+  .brandPanel {
+    padding: 1.75rem 1.5rem;
+    min-height: 34vh;
+  }
+  .pitchText {
+    display: none;
+  }
+}
